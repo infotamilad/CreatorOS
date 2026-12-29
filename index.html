@@ -1,10 +1,92 @@
 <!DOCTYPE html>
-<html lang="" en">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, inital-scale=1.0">
-
+    <title>CreatorOS Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo">CreatorOS</h2>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#">My Videos</a>
+            <a href="#ideas">Ideas</a>
+            <a href="#">Script Writer</a>
+            <a href="#">Content Calendar</a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>&copy; Creator Workspace. All rights reserved.</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back. Here's your content overview</p>
+            </div>
+
+            <button id="addVideoButton">+ NewVideo</button>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Videos</p>
+                <h2 id="totalVideos">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Views</p>
+                <h2 id="totalViews">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Subscribers Gained</p>
+                <h2 id="totalSubscribers">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Ideas Saved</p>
+                <h2 id="totalIdeas">0</h2>
+            </div>
+        </section>
+
+        <section class="content-creation">
+            <div class="section-heading">
+                <h2>Your Videos</h2>
+                <p>Keep track of your latest content.</p>
+            </div>
+
+            <div id="videoList" class="video-list">
+                <p class="empty-message">
+                    No videos uploaded yet. Add your first video to get started
+                </p>
+            </div>
+        </section>
+
+        <section id="ideas" class="content-section">
+            <div class="section-heading">
+                <h2>Quick Ideas</h2>
+                <p>Save interesting topics for future shorts</p>
+            </div>
+            <div id="ideaList" class="idea-list">
+                <p class="empty-message">
+                    Your saved ideas will appear here.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
 
 </html>
