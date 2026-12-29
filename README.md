@@ -22,7 +22,7 @@ Data is saved in the browser you are using. It does not sync between devices.
 
 ## Live Demo
 
-https://infotamilad.github.io/creatorOS/
+https://infotamilad.github.io/CreatorOS/
 
 ## Installation
 
