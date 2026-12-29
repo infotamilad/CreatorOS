@@ -3,153 +3,353 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, inital-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0d12">
+    <meta name="description" content="A personal workspace for planning, writing, scheduling and tracking YouTube Shorts.">
     <title>CreatorOS Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- SIDEBAR (becomes a bottom tab bar on phones) -->
+
     <aside class="sidebar">
         <h2 class="logo">CreatorOS</h2>
 
-        <nav>
-            <a href="#" class="active">Dashboard</a>
-            <a href="#">My Videos</a>
-            <a href="#ideas">Ideas</a>
-            <a href="#">Script Writer</a>
-            <a href="#calendar">Content Calendar</a>
+        <nav aria-label="Main">
+            <a href="#dashboard" data-view="dashboard">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#videos" data-view="videos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 9.500l3.500 2.500-3.500 2.500z"/></svg>
+                <span><span class="wide-only">My </span>Videos</span>
+            </a>
+            <a href="#ideas" data-view="ideas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900V15h7v-1.100A6 6 0 0 0 12 3z"/></svg>
+                <span>Ideas</span>
+            </a>
+            <a href="#scripts" data-view="scripts">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg>
+                <span>Script<span class="wide-only"> Writer</span><span class="narrow-only">s</span></span>
+            </a>
+            <a href="#calendar" data-view="calendar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg>
+                <span><span class="wide-only">Content </span>Calendar</span>
+            </a>
+            <a href="#settings" data-view="settings">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M13 4.500h4v5h-4zM7 14.500h4v5H7z"/></svg>
+                <span>Settings</span>
+            </a>
         </nav>
+
         <div class="sidebar-footer">
-            <p>&copy; Creator Workspace. All rights reserved.</p>
+            <p>Saved in this browser only. Download a backup from Settings.</p>
         </div>
     </aside>
-
-
-    <div id="videoModal" class="modal hidden">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="videoModalTitle">Add New Video</h2>
-                <button id="closeVideoModal" class="close-button">&times;</button>
-            </div>
-
-            <form id="videoForm">
-                <label>Video Title</label>
-                <input type="text" id="videoTitle" placeholder="Enter video title" required>
-
-                <label>Views</label>
-                <input type="number" id="videoViews" value="0" min="0" required>
-
-                <label>Subscribers Gained</label>
-                <input type="number" id="videoSubscribers" value="0" min="0" required>
-
-                <label>Publish Date</label>
-                <input type="date" id="videoPublishDate" required>
-
-                <div class="modal-actions">
-                    <button type="button" id="cancelVideoModal" class="cancel-button">Cancel</button>
-                    <button type="submit" id="saveVideoButton">Save Video</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
 
 
     <main class="main-content">
 
         <header class="topbar">
             <div>
-                <h1>Dashboard</h1>
-                <p>Welcome back. Here's your content overview</p>
+                <h1 id="pageTitle" tabindex="-1">Dashboard</h1>
+                <p id="pageSubtitle"></p>
             </div>
 
-            <button id="addVideoButton">+ NewVideo</button>
+            <div class="topbar-actions">
+                <button id="addIdeaButton" class="secondary-button" data-action="add-idea">+ Add Idea</button>
+                <button id="addVideoButton" data-action="add-video">+ New Video</button>
+            </div>
         </header>
 
-        <section class="stats">
 
-            <div class="stat-card">
-                <p>Total Videos</p>
-                <h2 id="totalVideos">0</h2>
-            </div>
+        <!-- DASHBOARD -->
 
-            <div class="stat-card">
-                <p>Total Views</p>
-                <h2 id="totalViews">0</h2>
-            </div>
-
-            <div class="stat-card">
-                <p>Subscribers Gained</p>
-                <h2 id="totalSubscribers">0</h2>
-            </div>
-
-            <div class="stat-card">
-                <p>Ideas Saved</p>
-                <h2 id="totalIdeas">0</h2>
-            </div>
-        </section>
-
-        <section class="content-creation">
-            <div class="section-heading">
-                <h2>Your Videos</h2>
-                <p>Keep track of your latest content.</p>
-            </div>
-
-            <div id="videoList" class="video-list">
-                <p class="empty-message">
-                    No videos uploaded yet. Add your first video to get started
-                </p>
-            </div>
-        </section>
-
-        <section id="calendar" class="content-section">
-            <div class="section-heading">
-                <h2>Content Calendar</h2>
-                <p>See what's scheduled for publication.</p>
-            </div>
-
-            <div id="calendarList" class="calendar-list">
-                <p class="empty-message">No scheduled videos yet.</p>
-            </div>
-        </section>
-
-        <section id="ideas" class="content-section">
-            <div class="section-heading">
-                <h2>Quick Ideas</h2>
-                <button id="addIdeaButton">+ Add Idea</button>
-                <p>Save interesting topics for future shorts</p>
-            </div>
-            <div id="ideaList" class="idea-list">
-                <p class="empty-message">
-                    Your saved ideas will appear here.
-                </p>
-            </div>
-        </section>
-
-
-        <div id="ideaModal" class="modal hidden">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Add New Idea</h2>
-                    <button id="closeIdeaModal" class="close-button">&times;</button>
+        <section id="view-dashboard" class="view" hidden>
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total Videos</p>
+                    <h2 id="totalVideos">0</h2>
+                    <small id="totalVideosNote"></small>
                 </div>
-
-                <form id="ideaForm">
-                    <label>Video Idea</label>
-                    <textarea id="ideaTitle" placeholder="Describe your video idea..." required></textarea>
-
-                    <div class="modal-actions">
-                        <button type="button" id="cancelIdeaModal" class="cancel-button">Cancel</button>
-                        <button type="submit">Save Idea</button>
-                    </div>
-                </form>
+                <div class="stat-card">
+                    <p>Total Views</p>
+                    <h2 id="totalViews">0</h2>
+                    <small id="totalViewsNote"></small>
+                </div>
+                <div class="stat-card">
+                    <p>Subscribers Gained</p>
+                    <h2 id="totalSubscribers">0</h2>
+                    <small id="totalSubscribersNote"></small>
+                </div>
+                <div class="stat-card">
+                    <p>Ideas Saved</p>
+                    <h2 id="totalIdeas">0</h2>
+                    <small id="totalIdeasNote"></small>
+                </div>
             </div>
-        </div>
+
+            <div class="two-columns">
+                <div class="panel">
+                    <h2>Up next</h2>
+                    <div id="upNextList"></div>
+                </div>
+                <div class="panel">
+                    <h2>Goals</h2>
+                    <div id="goalList"></div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <h2>Performance</h2>
+                <label class="inline-field">Show
+                    <select id="chartMetric">
+                        <option value="views">Views</option>
+                        <option value="subscribers">Subscribers</option>
+                        <option value="likes">Likes</option>
+                        <option value="comments">Comments</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="two-columns">
+                <div class="panel">
+                    <h3 id="trendTitle"></h3>
+                    <div id="trendChart" class="chart"></div>
+                </div>
+                <div class="panel">
+                    <h3 id="topTitle"></h3>
+                    <div id="topChart"></div>
+                </div>
+                <div class="panel">
+                    <h3>Videos published per week</h3>
+                    <div id="weeklyChart" class="chart"></div>
+                </div>
+                <div class="panel">
+                    <h3>Videos by stage</h3>
+                    <div id="stageChart"></div>
+                </div>
+            </div>
+        </section>
 
 
+        <!-- MY VIDEOS -->
+
+        <section id="view-videos" class="view" hidden>
+            <div class="toolbar">
+                <input type="search" id="videoSearch" placeholder="Search videos" aria-label="Search videos">
+                <select id="videoStatusFilter" aria-label="Filter by status"></select>
+                <select id="videoSort" aria-label="Sort videos">
+                    <option value="updated">Recently updated</option>
+                    <option value="newest">Publish date, newest</option>
+                    <option value="oldest">Publish date, oldest</option>
+                    <option value="views">Most views</option>
+                    <option value="subscribers">Most subscribers</option>
+                    <option value="engagement">Best engagement</option>
+                    <option value="title">Title, A to Z</option>
+                </select>
+            </div>
+            <p id="videoCount" class="result-count" role="status"></p>
+            <div id="videoList" class="card-list"></div>
+        </section>
+
+
+        <!-- IDEAS -->
+
+        <section id="view-ideas" class="view" hidden>
+            <div class="toolbar">
+                <input type="search" id="ideaSearch" placeholder="Search ideas" aria-label="Search ideas">
+                <select id="ideaStatusFilter" aria-label="Filter by status"></select>
+                <select id="ideaCategoryFilter" aria-label="Filter by category"></select>
+            </div>
+            <p id="ideaCount" class="result-count" role="status"></p>
+            <div id="ideaList" class="idea-grid"></div>
+        </section>
+
+
+        <!-- SCRIPT WRITER -->
+
+        <section id="view-scripts" class="view" hidden>
+            <div class="script-layout">
+                <div id="scriptList" class="script-list"></div>
+                <div id="scriptEditor" class="panel"></div>
+            </div>
+        </section>
+
+
+        <!-- CONTENT CALENDAR -->
+
+        <section id="view-calendar" class="view" hidden>
+            <div class="calendar-bar">
+                <h2 id="calendarMonth" aria-live="polite"></h2>
+                <div>
+                    <button class="secondary-button" data-action="month-previous" aria-label="Previous month">&larr;</button>
+                    <button class="secondary-button" data-action="month-today">Today</button>
+                    <button class="secondary-button" data-action="month-next" aria-label="Next month">&rarr;</button>
+                </div>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid"></div>
+            <p class="hint"><span class="drag-hint">Drag a video to another day. </span>Pick a day and use Move to reschedule its videos.</p>
+
+            <div class="two-columns">
+                <div class="panel">
+                    <h2 id="selectedDayTitle"></h2>
+                    <div id="selectedDayList"></div>
+                </div>
+                <div class="panel" data-drop="">
+                    <h2>No date yet</h2>
+                    <div id="unscheduledList"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SETTINGS -->
+
+        <section id="view-settings" class="view" hidden>
+            <div class="two-columns">
+                <div class="panel">
+                    <h2>Goals</h2>
+                    <form id="settingsForm" class="form">
+                        <label>Total views goal
+                            <input type="number" name="viewsGoal" min="0" step="1">
+                        </label>
+                        <label>Subscribers gained goal
+                            <input type="number" name="subscribersGoal" min="0" step="1">
+                        </label>
+                        <label>Videos published per month
+                            <input type="number" name="monthlyGoal" min="0" step="1">
+                        </label>
+                        <label>Speaking speed for scripts, in words per minute
+                            <input type="number" name="wordsPerMinute" min="60" max="400" step="1" required>
+                        </label>
+                        <p class="hint">Set a goal to 0 to hide it.</p>
+                        <button type="submit">Save Settings</button>
+                    </form>
+                </div>
+                <div class="panel">
+                    <h2>Backup</h2>
+                    <p class="muted">Your work is saved in this browser on this device. Clearing your browser data erases it, so download a backup now and then. You can also use a backup to move your work to another device.</p>
+                    <p id="backupSummary" class="muted"></p>
+                    <div class="button-row">
+                        <button data-action="backup">Download Backup</button>
+                        <button class="secondary-button" data-action="choose-restore">Restore From File</button>
+                    </div>
+                    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+                </div>
+            </div>
+        </section>
 
     </main>
+
+
+    <!-- VIDEO EDITOR -->
+
+    <dialog id="videoModal" class="modal" aria-labelledby="videoModalTitle">
+        <div class="modal-header">
+            <h2 id="videoModalTitle">Add New Video</h2>
+            <button type="button" class="close-button" data-action="close-modal" aria-label="Close">&times;</button>
+        </div>
+        <form id="videoForm" class="form">
+            <label>Video Title
+                <input type="text" id="videoTitle" placeholder="Enter video title" maxlength="200" required>
+            </label>
+            <div class="field-row">
+                <label>Status
+                    <select id="videoStatus"></select>
+                </label>
+                <label>Publish Date (optional)
+                    <input type="date" id="videoPublishDate">
+                </label>
+            </div>
+            <label>YouTube Link (optional)
+                <input type="text" id="videoUrl" inputmode="url" placeholder="https://youtube.com/shorts/...">
+            </label>
+            <p id="videoUrlError" class="field-error" role="alert"></p>
+            <div class="thumbnail-field">
+                <div id="thumbnailPreview" class="thumbnail"></div>
+                <div>
+                    <label>Thumbnail (optional)
+                        <input type="file" id="videoThumbnail" accept="image/*">
+                    </label>
+                    <p class="hint">Leave this empty to use the picture from your YouTube link.</p>
+                    <button type="button" id="removeThumbnail" class="secondary-button small-button">Remove picture</button>
+                </div>
+            </div>
+            <div class="field-row four">
+                <label>Views
+                    <input type="number" id="videoViews" min="0" step="1" required>
+                </label>
+                <label>Subscribers
+                    <input type="number" id="videoSubscribers" min="0" step="1" required>
+                </label>
+                <label>Likes
+                    <input type="number" id="videoLikes" min="0" step="1" required>
+                </label>
+                <label>Comments
+                    <input type="number" id="videoComments" min="0" step="1" required>
+                </label>
+            </div>
+            <label>Notes (optional)
+                <textarea id="videoNotes" rows="3"></textarea>
+            </label>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-action="close-modal">Cancel</button>
+                <button type="submit" id="saveVideoButton">Save Video</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <!-- IDEA EDITOR -->
+
+    <dialog id="ideaModal" class="modal" aria-labelledby="ideaModalTitle">
+        <div class="modal-header">
+            <h2 id="ideaModalTitle">Add New Idea</h2>
+            <button type="button" class="close-button" data-action="close-modal" aria-label="Close">&times;</button>
+        </div>
+        <form id="ideaForm" class="form">
+            <label>Video Idea
+                <textarea id="ideaTitle" rows="2" placeholder="Describe your video idea..." required></textarea>
+            </label>
+            <div class="field-row">
+                <label>Category (optional)
+                    <input type="text" id="ideaCategory" list="categoryOptions" maxlength="40" placeholder="Pick one or type your own">
+                    <datalist id="categoryOptions"></datalist>
+                </label>
+                <label>Status
+                    <select id="ideaStatus"></select>
+                </label>
+            </div>
+            <label>Notes (optional)
+                <textarea id="ideaNotes" rows="4" placeholder="Angle, references, hook ideas..."></textarea>
+            </label>
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-action="close-modal">Cancel</button>
+                <button type="submit" id="saveIdeaButton">Save Idea</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <!-- RESTORE CONFIRMATION -->
+
+    <dialog id="restoreModal" class="modal" aria-labelledby="restoreModalTitle">
+        <h2 id="restoreModalTitle">Replace everything with this backup?</h2>
+        <p id="restoreSummary" class="muted"></p>
+        <div class="modal-actions">
+            <button type="button" class="secondary-button" data-action="close-modal">Cancel</button>
+            <button type="button" data-action="confirm-restore">Replace My Data</button>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="chartTooltip" class="chart-tooltip" hidden></div>
 
     <script src="script.js"></script>
 </body>

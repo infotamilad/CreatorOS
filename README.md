@@ -4,11 +4,14 @@ CreatorOS is a web-based workspace designed to help YouTube Shorts creators orga
 
 ## Features
 
-- **Dashboard:** View video statistics and channel activity.
-- **Video Management:** Add, edit, delete and track videos.
-- **Idea Management:** Save and organize future video ideas.
-- **Script Writer:** Plan and write scripts for upcoming videos.
-- **Content Calendar:** Organize and plan publishing schedules.
+- **Dashboard:** Channel totals, goals, upcoming videos, and charts for performance, publishing pace and video stages.
+- **My Videos:** Add, edit, delete, search, filter and sort videos. Store YouTube links, thumbnails, notes, views, subscribers, likes and comments.
+- **Ideas:** Add, edit and delete ideas, organize them by category and status, and turn an idea into a video.
+- **Script Writer:** Write a hook, narration and ending for each video. Drafts save automatically and show an estimated speaking time.
+- **Content Calendar:** Monthly view. Drag videos to another day, or move them with a date field.
+- **Backup and restore:** Download everything as one file and load it on another device.
+
+Data is saved in the browser you are using. It does not sync between devices.
 
 ## Technologies Used
 
