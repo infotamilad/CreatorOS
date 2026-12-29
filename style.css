@@ -249,3 +249,196 @@ html {
 #ideas {
     scroll-margin-top: 30px;
 }
+
+.video-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.edit-button {
+    background: #252637;
+    color: white;
+}
+
+.edit-button:hover {
+    background: #383a55;
+}
+
+.status-select {
+    background: #252637;
+    color: white;
+    border: 1px solid #383a55;
+    padding: 8px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    outline: none;
+}
+
+.status-select:focus {
+    border-color: #7565e8;
+}
+
+.status-select option {
+    background: #171923;
+    color: white;
+}
+
+.video-card {
+    transition: background 0.2s;
+}
+
+.video-card:hover {
+    background: #1d1f2b;
+}
+
+.calendar-list {
+    background: #171923;
+    border: 1px solid #292b38;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.calendar-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid #292b38;
+    gap: 15px;
+}
+
+.calendar-item:last-child {
+    border-bottom: none;
+}
+
+.calendar-item h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.calendar-item p,
+.calendar-item span {
+    color: #9294a3;
+    font-size: 13px;
+}
+
+
+.calendar-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.edit-date-button {
+    background: #252637;
+    color: white;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.edit-date-button:hover {
+    background: #383a55;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: #171923;
+    border: 1px solid #292b38;
+    border-radius: 14px;
+    padding: 28px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+}
+
+.close-button {
+    background: transparent;
+    font-size: 25px;
+    padding: 2px 8px;
+}
+
+#videoForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#videoForm label {
+    color: #c4c5d0;
+    font-size: 13px;
+}
+
+#videoForm input {
+    background: #0c0d12;
+    border: 1px solid #292b38;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+#videoForm input:focus {
+    outline: none;
+    border-color: #7565e8;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.cancel-button {
+    background: #252637;
+}
+
+.cancel-button:hover {
+    background: #383a55;
+}
+
+#ideaForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#ideaForm textarea {
+    background: #0c0d12;
+    border: 1px solid #292b38;
+    border-radius: 8px;
+    padding: 12px;
+    color: white;
+    min-height: 120px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+}
+
+#ideaForm textarea:focus {
+    outline: none;
+    border-color: #7565e8;
+}

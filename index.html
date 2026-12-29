@@ -18,12 +18,43 @@
             <a href="#">My Videos</a>
             <a href="#ideas">Ideas</a>
             <a href="#">Script Writer</a>
-            <a href="#">Content Calendar</a>
+            <a href="#calendar">Content Calendar</a>
         </nav>
         <div class="sidebar-footer">
             <p>&copy; Creator Workspace. All rights reserved.</p>
         </div>
     </aside>
+
+
+    <div id="videoModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="videoModalTitle">Add New Video</h2>
+                <button id="closeVideoModal" class="close-button">&times;</button>
+            </div>
+
+            <form id="videoForm">
+                <label>Video Title</label>
+                <input type="text" id="videoTitle" placeholder="Enter video title" required>
+
+                <label>Views</label>
+                <input type="number" id="videoViews" value="0" min="0" required>
+
+                <label>Subscribers Gained</label>
+                <input type="number" id="videoSubscribers" value="0" min="0" required>
+
+                <label>Publish Date</label>
+                <input type="date" id="videoPublishDate" required>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelVideoModal" class="cancel-button">Cancel</button>
+                    <button type="submit" id="saveVideoButton">Save Video</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
 
     <main class="main-content">
 
@@ -72,9 +103,21 @@
             </div>
         </section>
 
+        <section id="calendar" class="content-section">
+            <div class="section-heading">
+                <h2>Content Calendar</h2>
+                <p>See what's scheduled for publication.</p>
+            </div>
+
+            <div id="calendarList" class="calendar-list">
+                <p class="empty-message">No scheduled videos yet.</p>
+            </div>
+        </section>
+
         <section id="ideas" class="content-section">
             <div class="section-heading">
                 <h2>Quick Ideas</h2>
+                <button id="addIdeaButton">+ Add Idea</button>
                 <p>Save interesting topics for future shorts</p>
             </div>
             <div id="ideaList" class="idea-list">
@@ -83,6 +126,28 @@
                 </p>
             </div>
         </section>
+
+
+        <div id="ideaModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add New Idea</h2>
+                    <button id="closeIdeaModal" class="close-button">&times;</button>
+                </div>
+
+                <form id="ideaForm">
+                    <label>Video Idea</label>
+                    <textarea id="ideaTitle" placeholder="Describe your video idea..." required></textarea>
+
+                    <div class="modal-actions">
+                        <button type="button" id="cancelIdeaModal" class="cancel-button">Cancel</button>
+                        <button type="submit">Save Idea</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
 
     </main>
 
